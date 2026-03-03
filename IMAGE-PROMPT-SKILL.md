@@ -130,3 +130,57 @@ If first batch scores mostly below 7:
 2. Remove abstract adjectives — be more concrete
 3. Try a different archetype entirely
 4. Log the failing pattern in `memory/LEARNINGS.md`
+
+---
+
+## AGENT COMMANDS (HVAC Ads Manager Agent)
+
+The Image Prompt Generator can be accessed through the HVAC Ads Manager Agent:
+
+| Agent Command | Action |
+|--------------|--------|
+| `generate image for [service]` | Generate HVAC image prompt (ac_repair, heating, etc.) |
+| `generate image [archetype]` | Generate specific archetype (relief_shot, trusted_technician, etc.) |
+| `generate image for [service] in [season]` | Add seasonal adjustments |
+| `generate image for [service] in [city]` | Add location visual cues |
+| `validate prompt [text]` | Validate prompt against quality guardrails |
+| `batch generate [service1, service2]` | Generate multiple prompts for A/B testing |
+
+### Available Archetypes
+
+- **relief_shot** - Highest performer for emergency services (family in comfortable home)
+- **trusted_technician** - Professional HVAC technician portrait
+- **urgency_problem** - Problem awareness (frustrated customer)
+- **cozy_home** - Winter comfort scene (heating services)
+- **before_after** - Split composition transformation
+- **social_proof** - 5-star review close-up
+
+### HVAC Service Mappings
+
+| Service | Recommended Archetype |
+|---------|----------------------|
+| ac_repair | urgency_problem |
+| ac_installation | relief_shot |
+| heating_repair | urgency_problem |
+| heating_installation | cozy_home |
+| furnace_repair | urgency_problem |
+| furnace_installation | cozy_home |
+| duct_cleaning | trusted_technician |
+| maintenance | trusted_technician |
+| emergency_service | relief_shot |
+| air_quality | relief_shot |
+
+### Agent Examples
+
+```
+> generate image for ac repair
+→ "Wide shot of family in cool comfortable living room on hot summer day,
+   ceiling fan visible, warm golden light, smiling expressions of relief..."
+
+> generate image for furnace repair in winter dallas
+→ "Medium shot of frustrated family in cold home, snowy exterior visible,
+   Texas suburban home, warm interior glow needed, professional lighting..."
+
+> validate prompt "Wide shot of technician..."
+→ {valid: true, score: 8, warnings: ["Could add seasonal reference"]}
+```

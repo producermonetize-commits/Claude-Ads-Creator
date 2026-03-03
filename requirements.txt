@@ -1,0 +1,7 @@
+# HVAC Ads Manager Agent Dependencies
+
+# Core dependencies
+python >= 3.9
+
+# Optional: For enhanced CLI
+readline >= 8.0  # Better input() support on some systems
