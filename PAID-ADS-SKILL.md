@@ -409,4 +409,37 @@ When user says any of these, activate the relevant section:
 
 ---
 
+## AGENT COMMANDS (HVAC Ads Manager Agent)
+
+The following commands can be used with the autonomous HVAC Ads Manager Agent:
+
+| Agent Command | Action |
+|--------------|--------|
+| `agent:audit [platform]` | Execute full account audit (google, meta, linkedin, tiktok) |
+| `agent:audit hvac [platform]` | Execute HVAC-specific local service audit |
+| `agent:generate_image [service]` | Generate image prompt for HVAC service (ac_repair, heating, etc.) |
+| `agent:schedule [campaign]` | Schedule ad campaign via GHL integration |
+| `agent:competitor [brand]` | Research competitor ads via Meta Ad Library |
+| `agent:weekly_optimization` | Generate weekly optimization task list |
+| `agent:tracking_audit [platform]` | Audit pixel/tracking setup |
+| `agent:budget_recommend` | Get budget allocation recommendations |
+| `agent:score_ad [copy]` | Score ad copy using awareness-level calibration |
+| `agent:help` | Show all available agent commands |
+
+### Agent Integration Example
+
+```
+> audit my Google ads
+→ Runs 190-check Google Ads audit, returns health score and action items
+
+> generate image for ac repair in summer phoenix
+→ Generates prompt: "Wide shot of family in cool living room, bright sunlight, 
+   desert landscape visible, adobe-style home, photorealistic..."
+
+> schedule "Summer AC Special" for next monday
+→ Creates GHL calendar entry (placeholder - API pending)
+```
+
+---
+
 *Consolidated from: AgriciDaniel/claude-ads (190 checks), mathiaschu/meta-ads-analyzer (Learning Phase + Breakdown Effect), labofideas/ads-skills (ASC + Pixel auditors), vickylalwani1995-boop/Claude-meta-ads-skills (hooks + copy frameworks), giorgioliapakis/meta-ads-cli (token-efficient patterns), amekala/ads-mcp (multi-platform management patterns). Last updated: Feb 2026.*
